@@ -1,10 +1,10 @@
 /**
- * Central content source. Swap these placeholders with real resume data.
- * (When Rohan uploads a resume, populate name/summary/contact/etc. here.)
+ * Central content source — populated from Rohan Borse's resume.
+ * (GitHub URL not in the resume — placeholder below; confirm real handle.)
  */
 export const profile = {
-  name: "Rohan Borase",
-  role: "AI Engineer",
+  name: "Rohan Borse",
+  role: "AI / ML Engineer",
   tagline: "Computer Vision • Machine Learning • Automation",
   heroPhrases: [
     "Transforming Data into Intelligence.",
@@ -12,21 +12,21 @@ export const profile = {
     "Computer Vision • Machine Learning • Automation",
   ],
   contact: {
-    email: "rohanborase89@gmail.com",
-    linkedin: "https://linkedin.com/in/",
-    github: "https://github.com/",
+    email: "borserohan5308@gmail.com",
+    linkedin: "https://linkedin.com/in/rohan-borse-132307186",
+    github: "https://github.com/", // TODO: confirm real GitHub URL
     phone: "+91 70209 07822",
-    location: "India",
+    location: "Pune, Maharashtra, India",
   },
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/Rohan_Borse_Resume.pdf",
   about:
-    "AI Engineer specializing in computer vision and machine learning — I build systems that see, reason, and act. From raw data pipelines to deployed deep-learning models, I turn ambiguous problems into intelligent, production-grade solutions.",
+    "Python AI/ML Developer with 2+ years designing and deploying end-to-end machine learning solutions — from real-time computer-vision systems to industrial predictive analytics. I turn large-scale, messy industrial data into automated, decision-ready intelligence: YOLO detection pipelines running at 25+ FPS, anomaly-detection on live sensor streams, and production ML with drift monitoring and retraining.",
   stats: [
-    { label: "Years Experience", value: 3, suffix: "+" },
-    { label: "Projects Shipped", value: 24, suffix: "+" },
-    { label: "Technologies", value: 20, suffix: "" },
-    { label: "Certifications", value: 8, suffix: "" },
-    { label: "GitHub Contributions", value: 1200, suffix: "+" },
+    { label: "Years Experience", value: 2, suffix: "+" },
+    { label: "Projects Delivered", value: 6, suffix: "+" },
+    { label: "Technologies", value: 20, suffix: "+" },
+    { label: "Certifications", value: 3, suffix: "" },
+    { label: "Peak Model Accuracy", value: 95, suffix: "%" },
   ],
 };
 

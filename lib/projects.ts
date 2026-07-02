@@ -1,6 +1,6 @@
 /**
- * Project "specimens" shown in glass capsules. Replace placeholders with
- * real projects (links, media, results) — likely sourced from the resume.
+ * Project "specimens" — from Rohan's resume. Add GitHub/demo/media links
+ * as they become available (resume had no repo links).
  */
 export type Project = {
   id: string;
@@ -19,61 +19,55 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "vision-defect",
-    title: "Vision Defect Detector",
-    tagline: "Real-time industrial inspection",
+    id: "svds",
+    title: "Smart Vehicle Detection System",
+    tagline: "Real-time ANPR + safety surveillance",
     description:
-      "A YOLO-based computer-vision system that detects manufacturing defects on a live camera feed with sub-second latency.",
-    tech: ["Python", "YOLO", "OpenCV", "PyTorch", "FastAPI"],
+      "End-to-end vehicle detection & safety-compliance system for BSP industrial premises: ANPR and helmet detection across 5+ surveillance zones, with radar-fused speed-aware tracking.",
+    tech: ["Python", "YOLO", "OCR", "OpenCV", "FastAPI", "PostgreSQL"],
     challenges:
-      "Balancing detection accuracy with real-time throughput on edge hardware and handling noisy, low-light frames.",
+      "Reliable detection under variable lighting, motion blur, dust and occlusion — while holding real-time latency on edge/industrial hardware.",
     results:
-      "94% mAP on the validation set; reduced manual inspection time by ~70%.",
-    github: "https://github.com/",
-    demo: "https://example.com",
+      "92%+ detection accuracy, sub-100ms latency at 25+ FPS, 500+ daily vehicle transactions, and 60% less manual surveillance workload.",
     accent: "cyan",
   },
   {
-    id: "rag-assistant",
-    title: "RAG Knowledge Assistant",
-    tagline: "LLM that answers from your docs",
+    id: "predictive-maintenance",
+    title: "Industrial Predictive Maintenance",
+    tagline: "Anomaly detection on live sensor streams",
     description:
-      "A retrieval-augmented chatbot that grounds LLM responses in a private document corpus with citations.",
-    tech: ["Python", "LangChain", "RAG", "LLM", "FastAPI", "PostgreSQL"],
+      "Predictive-maintenance models for CNC & manufacturing equipment at SKH, analyzing high-volume multi-sensor data (vibration, temperature, current) across 8+ production lines.",
+    tech: ["Python", "Scikit-learn", "Anomaly Detection", "ETL", "SQL"],
     challenges:
-      "Chunking strategy, embedding drift, and keeping answers grounded to avoid hallucination.",
+      "Processing 10GB+ daily industrial data with model drift in a rapidly evolving manufacturing environment.",
     results:
-      "Cut internal knowledge-lookup time dramatically; ~90% answer-with-citation rate.",
-    github: "https://github.com/",
-    demo: "https://example.com",
+      "30% better early fault detection, 20% less unplanned downtime, 95%+ anomaly sensitivity, 50% fewer drift incidents, 12% scrap-rate reduction.",
     accent: "purple",
   },
   {
-    id: "ml-forecast",
-    title: "Demand Forecasting Engine",
-    tagline: "ML pipeline in production",
+    id: "healthcare-chatbot",
+    title: "AI-Powered Healthcare Chatbot",
+    tagline: "NLP triage & appointment assistant",
     description:
-      "An end-to-end ML pipeline forecasting demand, containerized and deployed to the cloud with monitoring.",
-    tech: ["Python", "TensorFlow", "Docker", "Azure", "PostgreSQL"],
+      "An NLP + ML healthcare chatbot delivering personalized medical guidance, appointment scheduling, and symptom analysis for 10,000+ patients, with continuous learning.",
+    tech: ["Python", "NLP", "Machine Learning", "SQL"],
     challenges:
-      "Feature drift over time and building a reliable retraining + deployment loop.",
+      "Achieving reliable medical-inquiry understanding at scale while ensuring HIPAA-grade privacy for sensitive records.",
     results:
-      "Improved forecast accuracy by 18% over baseline; automated weekly retraining.",
-    github: "https://github.com/",
+      "90% inquiry-processing accuracy, 500+ daily queries handled, 30% faster responses, 50,000+ patient records safeguarded.",
     accent: "blue",
   },
   {
-    id: "auto-pipeline",
-    title: "AI Automation Suite",
-    tagline: "Agents that do the busywork",
+    id: "fraud-detection",
+    title: "ML Financial Fraud Detection",
+    tagline: "Real-time anomaly detection at scale",
     description:
-      "A suite of automation agents orchestrating document processing, extraction, and routing end to end.",
-    tech: ["Python", "LangChain", "LLM", "FastAPI", "Docker", "Vertex AI"],
+      "A real-time fraud detection system analyzing 1M+ transactions daily, using ML classification and a neural-network anomaly-detection component to catch evolving fraud patterns.",
+    tech: ["Python", "Machine Learning", "Neural Networks", "SQL"],
     challenges:
-      "Reliable multi-step orchestration with graceful failure handling and human-in-the-loop checkpoints.",
+      "Beating rule-based baselines while keeping false positives low across noisy, multi-source transaction data.",
     results:
-      "Automated a multi-hour manual workflow down to minutes with audit logging.",
-    github: "https://github.com/",
+      "25% higher accuracy vs. rule-based methods, 15% lower fraud losses, 20% fewer false positives, 40% faster detection.",
     accent: "cyan",
   },
 ];

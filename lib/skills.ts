@@ -1,6 +1,5 @@
 /**
- * Skill "DNA cells". Grouped by category; proficiency drives the ring fill.
- * Tune levels to match reality.
+ * Skill "DNA cells" — from Rohan's resume. Levels are estimates; tune freely.
  */
 export type Skill = {
   name: string;
@@ -15,53 +14,58 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Languages & Core",
+    category: "Languages & Data",
     accent: "cyan",
     skills: [
       { name: "Python", level: 95 },
-      { name: "API Development", level: 85 },
-      { name: "Git", level: 90 },
-      { name: "PostgreSQL", level: 80 },
+      { name: "SQL / PostgreSQL", level: 88 },
+      { name: "Pandas / NumPy", level: 92 },
+      { name: "Git", level: 88 },
+      { name: "Power BI", level: 75 },
     ],
   },
   {
-    category: "Machine Learning",
+    category: "Machine Learning & AI",
     accent: "purple",
     skills: [
-      { name: "Machine Learning", level: 90 },
-      { name: "Deep Learning", level: 88 },
-      { name: "TensorFlow", level: 82 },
-      { name: "PyTorch", level: 87 },
+      { name: "Machine Learning", level: 92 },
+      { name: "Feature Engineering", level: 90 },
+      { name: "Time-Series Forecasting", level: 86 },
+      { name: "Scikit-learn", level: 90 },
+      { name: "Generative AI / LLM", level: 80 },
     ],
   },
   {
-    category: "Computer Vision",
+    category: "Computer Vision & NLP",
     accent: "blue",
     skills: [
       { name: "Computer Vision", level: 92 },
-      { name: "OpenCV", level: 88 },
-      { name: "YOLO", level: 85 },
+      { name: "YOLO", level: 90 },
+      { name: "OCR / ANPR", level: 88 },
+      { name: "Image Processing", level: 87 },
+      { name: "NLP", level: 82 },
     ],
   },
   {
-    category: "AI Systems",
+    category: "Deep Learning",
     accent: "cyan",
     skills: [
-      { name: "AI", level: 90 },
-      { name: "LLM", level: 84 },
-      { name: "LangChain", level: 82 },
-      { name: "RAG", level: 83 },
+      { name: "Neural Networks", level: 85 },
+      { name: "Anomaly Detection", level: 88 },
+      { name: "Model Drift Monitoring", level: 84 },
+      { name: "Retraining Pipelines", level: 85 },
     ],
   },
   {
-    category: "Backend & MLOps",
+    category: "MLOps & Engineering",
     accent: "purple",
     skills: [
-      { name: "FastAPI", level: 86 },
+      { name: "Model Deployment", level: 86 },
+      { name: "FastAPI", level: 87 },
       { name: "Flask", level: 82 },
-      { name: "Docker", level: 84 },
-      { name: "Azure", level: 78 },
-      { name: "Vertex AI", level: 76 },
+      { name: "ETL / Data Pipelines", level: 88 },
+      { name: "Edge Deployment", level: 80 },
+      { name: "REST API Design", level: 85 },
     ],
   },
 ];
