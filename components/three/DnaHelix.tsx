@@ -64,7 +64,7 @@ export default function DnaHelix({
 }) {
   const group = useRef<THREE.Group>(null);
   const { backbone, rungs } = useHelixData(46, 2.1, 12, 2.4);
-  const k = boost ? 1.8 : 1;
+  const k = boost ? 1.35 : 1;
 
   const strand0 = backbone.filter((n) => n.strand === 0);
   const strand1 = backbone.filter((n) => n.strand === 1);

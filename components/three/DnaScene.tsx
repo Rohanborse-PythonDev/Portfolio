@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import {
   EffectComposer,
   Bloom,
@@ -25,9 +25,8 @@ export default function DnaScene({
 }: {
   scrollProgress?: number;
 }) {
-  const [useEffects, setUseEffects] = useState(false);
-
-  useEffect(() => {
+  // Client-only component (ssr:false), so window is available at first render.
+  const [useEffects] = useState(() => {
     const ua = navigator.userAgent;
     const isIOS =
       /iPad|iPhone|iPod/.test(ua) ||
@@ -36,16 +35,19 @@ export default function DnaScene({
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    // enable bloom only on desktop-class, non-iOS, non-reduced-motion devices
-    setUseEffects(!isIOS && !isMobile && !reduced);
-  }, []);
+    // bloom only on desktop-class, non-iOS, non-reduced-motion devices
+    return !isIOS && !isMobile && !reduced;
+  });
+  // pull the camera back on narrow screens so the helix reads as a slim
+  // column with margins, leaving the hero text legible on top
+  const [camZ] = useState(() => (window.innerWidth < 768 ? 24 : 16));
 
   return (
     <Canvas
       className="!absolute inset-0"
       dpr={[1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      camera={{ position: [0, 0, 16], fov: 42 }}
+      camera={{ position: [0, 0, camZ], fov: 42 }}
       onCreated={({ gl }) => {
         gl.toneMappingExposure = 1.4;
       }}

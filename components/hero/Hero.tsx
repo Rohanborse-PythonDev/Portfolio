@@ -35,6 +35,8 @@ export default function Hero() {
       {/* Holographic grid floor + vignette overlays */}
       <div className="holo-grid pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-60" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#02040a_95%)]" />
+      {/* central scrim: darkens behind the text so it stays legible over the DNA */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_58%_42%_at_center,rgba(2,4,10,0.78),rgba(2,4,10,0.35)_55%,transparent_78%)]" />
 
       {/* Overlay content */}
       <motion.div
@@ -54,7 +56,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.9 }}
-          className="max-w-4xl text-4xl font-bold leading-tight sm:text-5xl md:text-6xl lg:text-7xl"
+          className="max-w-4xl text-4xl font-bold leading-tight [text-shadow:0_2px_24px_rgba(2,4,10,0.95)] sm:text-5xl md:text-6xl lg:text-7xl"
         >
           <span className="block text-white/95">{profile.name}</span>
           <span className="mt-2 block text-2xl sm:text-3xl md:text-4xl">
