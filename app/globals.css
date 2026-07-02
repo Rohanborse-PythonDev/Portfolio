@@ -85,6 +85,18 @@ body {
   }
 }
 
+/* Konami "DNA Evolution Mode": boost the whole lab's energy */
+body.evolution-mode {
+  animation: evolve-hue 8s linear infinite;
+}
+@keyframes evolve-hue {
+  0% { filter: hue-rotate(0deg) saturate(1.15); }
+  100% { filter: hue-rotate(360deg) saturate(1.15); }
+}
+body.evolution-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff00e5, #00fff2);
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

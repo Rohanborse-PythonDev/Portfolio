@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/providers/SmoothScroll";
+import CursorFx from "@/components/effects/CursorFx";
+import EasterEggs from "@/components/effects/EasterEggs";
+import FloatingNav from "@/components/nav/FloatingNav";
 
 const display = Space_Grotesk({
   subsets: ["latin"],
@@ -40,7 +44,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body className="font-display bg-void text-[#e8f6ff] antialiased">
-        {children}
+        <FloatingNav />
+        <CursorFx />
+        <EasterEggs />
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
