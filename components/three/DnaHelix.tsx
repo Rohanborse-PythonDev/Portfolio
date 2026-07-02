@@ -25,7 +25,7 @@ function useHelixData(
   return useMemo(() => {
     const backbone: NodeData[] = [];
     const rungs: [number, number, number][] = [];
-    const rungBeads = 6;
+    const rungBeads = 4;
 
     for (let i = 0; i < segments; i++) {
       const t = i / (segments - 1);
@@ -63,8 +63,10 @@ export default function DnaHelix({
   boost?: boolean;
 }) {
   const group = useRef<THREE.Group>(null);
-  const { backbone, rungs } = useHelixData(46, 2.1, 12, 2.4);
-  const k = boost ? 1.35 : 1;
+  // Simpler, calmer helix: fewer segments/beads so it reads as a backdrop
+  // rather than competing with the hero text.
+  const { backbone, rungs } = useHelixData(30, 1.9, 12, 2);
+  const k = boost ? 1.3 : 1;
 
   const strand0 = backbone.filter((n) => n.strand === 0);
   const strand1 = backbone.filter((n) => n.strand === 1);
@@ -89,7 +91,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#22d3ee"
           emissive="#22d3ee"
-          emissiveIntensity={2.4 * k}
+          emissiveIntensity={1.6 * k}
           roughness={0.25}
           metalness={0.1}
         />
@@ -104,7 +106,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#a855f7"
           emissive="#a855f7"
-          emissiveIntensity={2.2 * k}
+          emissiveIntensity={1.5 * k}
           roughness={0.25}
           metalness={0.1}
         />
@@ -119,7 +121,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#3b82f6"
           emissive="#67e8f9"
-          emissiveIntensity={1.4 * k}
+          emissiveIntensity={0.8 * k}
           roughness={0.4}
         />
         {rungs.map((p, i) => (

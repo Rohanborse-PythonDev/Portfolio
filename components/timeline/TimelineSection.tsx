@@ -195,37 +195,42 @@ export default function TimelineSection() {
                 />
               </button>
 
-              {/* card */}
-              <motion.button
-                onClick={() => setActive(m)}
-                initial={{ opacity: 0, x: leftSide ? 40 : -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6 }}
-                className={`glass glow-border absolute z-10 w-[min(38%,300px)] rounded-xl p-5 text-left transition-shadow hover:shadow-neon-strong ${
-                  leftSide ? "text-right" : "text-left"
-                }`}
+              {/* card — vertically centered on its node, offset clear of the helix */}
+              <div
+                className="absolute z-10"
                 style={{
-                  top: node.y - 60,
+                  top: node.y,
+                  transform: "translateY(-50%)",
                   ...(leftSide
-                    ? { right: "50%", marginRight: 90 }
-                    : { left: "50%", marginLeft: 90 }),
+                    ? { right: "calc(50% + 110px)", left: 24 }
+                    : { left: "calc(50% + 110px)", right: 24 }),
                 }}
               >
-                <p
-                  className="font-mono text-[10px] uppercase tracking-[0.3em]"
-                  style={{ color: accentHex[m.accent] }}
+                <motion.button
+                  onClick={() => setActive(m)}
+                  initial={{ opacity: 0, x: leftSide ? 40 : -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.6 }}
+                  className={`glass glow-border w-full max-w-[320px] rounded-xl p-5 transition-shadow hover:shadow-neon-strong ${
+                    leftSide ? "ml-auto text-right" : "text-left"
+                  }`}
                 >
-                  {m.phase} · {m.year}
-                </p>
-                <h3 className="mt-1 text-lg font-bold text-white/95">
-                  {m.title}
-                </h3>
-                <p className="mt-1 text-sm text-white/60">{m.summary}</p>
-                <span className="mt-2 inline-block font-mono text-[10px] uppercase tracking-widest text-cyan/70">
-                  decode →
-                </span>
-              </motion.button>
+                  <p
+                    className="font-mono text-[10px] uppercase tracking-[0.3em]"
+                    style={{ color: accentHex[m.accent] }}
+                  >
+                    {m.phase} · {m.year}
+                  </p>
+                  <h3 className="mt-1 text-lg font-bold text-white/95">
+                    {m.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-white/60">{m.summary}</p>
+                  <span className="mt-2 inline-block font-mono text-[10px] uppercase tracking-widest text-cyan/70">
+                    decode →
+                  </span>
+                </motion.button>
+              </div>
             </div>
           );
         })}

@@ -6,11 +6,14 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import TypingText from "./TypingText";
 import HoloButton from "@/components/ui/HoloButton";
 import { profile } from "@/lib/profile";
+import CssDnaFallback from "@/components/three/CssDnaFallback";
 
 // Three.js stage is client-only; skip SSR to avoid WebGL on the server.
+// While the (large) 3D chunk loads — e.g. over a slow off-network link —
+// show the lightweight CSS helix so the hero is never blank.
 const DnaScene = dynamic(() => import("@/components/three/DnaScene"), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 bg-void" />,
+  loading: () => <CssDnaFallback />,
 });
 
 export default function Hero() {

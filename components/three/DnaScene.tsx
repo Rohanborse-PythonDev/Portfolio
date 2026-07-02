@@ -11,6 +11,19 @@ import {
 import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import DnaHelix from "./DnaHelix";
+import CssDnaFallback from "./CssDnaFallback";
+
+function hasWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Full-screen WebGL stage for the hero DNA.
@@ -40,7 +53,11 @@ export default function DnaScene({
   });
   // pull the camera back on narrow screens so the helix reads as a slim
   // column with margins, leaving the hero text legible on top
-  const [camZ] = useState(() => (window.innerWidth < 768 ? 24 : 16));
+  const [camZ] = useState(() => (window.innerWidth < 768 ? 24 : 18));
+  const [webgl] = useState(hasWebGL);
+
+  // no WebGL (some locked-down browsers/devices) -> CSS helix, never blank
+  if (!webgl) return <CssDnaFallback />;
 
   return (
     <Canvas
@@ -67,8 +84,8 @@ export default function DnaScene({
       {useEffects && (
         <EffectComposer multisampling={0}>
           <Bloom
-            intensity={1.15}
-            luminanceThreshold={0.15}
+            intensity={0.75}
+            luminanceThreshold={0.2}
             luminanceSmoothing={0.9}
             mipmapBlur
           />
