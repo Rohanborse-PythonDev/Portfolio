@@ -167,16 +167,20 @@ export default function TimelineSection() {
         {milestones.map((m, i) => {
           const node = nodes[i];
           const leftSide = node.x < cx;
-          // convert svg coords (200-wide) to container percentage
-          const nodeLeftPct = (node.x / 200) * 100;
+          // The helix SVG is 200px wide and centered in the container, so a
+          // node's horizontal offset from center is (node.x - 100) px.
+          const nodeOffsetPx = node.x - 100;
           return (
             <div key={m.id}>
-              {/* glowing node button */}
+              {/* glowing node button — anchored onto the helix strand */}
               <button
                 onClick={() => setActive(m)}
                 aria-label={`Open ${m.title}`}
-                className="group absolute z-20 -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${nodeLeftPct}%`, top: node.y }}
+                className="group absolute left-1/2 z-20"
+                style={{
+                  top: node.y,
+                  transform: `translate(calc(-50% + ${nodeOffsetPx}px), -50%)`,
+                }}
               >
                 <span
                   className="block h-5 w-5 rounded-full transition-transform duration-300 group-hover:scale-150"
