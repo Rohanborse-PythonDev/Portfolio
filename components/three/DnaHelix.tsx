@@ -56,11 +56,15 @@ function useHelixData(
 
 export default function DnaHelix({
   scrollProgress = 0,
+  boost = false,
 }: {
   scrollProgress?: number;
+  /** When bloom is disabled (mobile), push emissive so the DNA still glows. */
+  boost?: boolean;
 }) {
   const group = useRef<THREE.Group>(null);
   const { backbone, rungs } = useHelixData(46, 2.1, 12, 2.4);
+  const k = boost ? 1.8 : 1;
 
   const strand0 = backbone.filter((n) => n.strand === 0);
   const strand1 = backbone.filter((n) => n.strand === 1);
@@ -85,7 +89,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#22d3ee"
           emissive="#22d3ee"
-          emissiveIntensity={2.4}
+          emissiveIntensity={2.4 * k}
           roughness={0.25}
           metalness={0.1}
         />
@@ -100,7 +104,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#a855f7"
           emissive="#a855f7"
-          emissiveIntensity={2.2}
+          emissiveIntensity={2.2 * k}
           roughness={0.25}
           metalness={0.1}
         />
@@ -115,7 +119,7 @@ export default function DnaHelix({
         <meshStandardMaterial
           color="#3b82f6"
           emissive="#67e8f9"
-          emissiveIntensity={1.4}
+          emissiveIntensity={1.4 * k}
           roughness={0.4}
         />
         {rungs.map((p, i) => (

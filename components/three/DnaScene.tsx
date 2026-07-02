@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import {
   EffectComposer,
   Bloom,
@@ -14,47 +14,71 @@ import DnaHelix from "./DnaHelix";
 
 /**
  * Full-screen WebGL stage for the hero DNA.
- * dpr is capped for mobile/Pi-class GPUs; bloom gives the neon-lab glow.
+ *
+ * The post-processing bloom pass can blank the canvas on mobile Safari / iOS
+ * (HalfFloat framebuffer quirk), so effects are gated to capable desktop GPUs.
+ * On mobile we render the raw helix with strong emissive materials — still
+ * glowing, just without the bloom bleed. Both paths show the DNA.
  */
 export default function DnaScene({
   scrollProgress = 0,
 }: {
   scrollProgress?: number;
 }) {
+  const [useEffects, setUseEffects] = useState(false);
+
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (ua.includes("Mac") && "ontouchend" in document);
+    const isMobile = window.matchMedia("(pointer: coarse)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    // enable bloom only on desktop-class, non-iOS, non-reduced-motion devices
+    setUseEffects(!isIOS && !isMobile && !reduced);
+  }, []);
+
   return (
     <Canvas
       className="!absolute inset-0"
       dpr={[1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       camera={{ position: [0, 0, 16], fov: 42 }}
+      onCreated={({ gl }) => {
+        gl.toneMappingExposure = 1.4;
+      }}
     >
       <color attach="background" args={["#02040a"]} />
-      <fog attach="fog" args={["#02040a", 14, 34]} />
+      <fog attach="fog" args={["#02040a", 16, 38]} />
 
-      <ambientLight intensity={0.25} />
-      <pointLight position={[8, 6, 10]} intensity={120} color="#22d3ee" />
-      <pointLight position={[-8, -4, 6]} intensity={90} color="#a855f7" />
-      <pointLight position={[0, 0, -8]} intensity={60} color="#2b6bff" />
+      <ambientLight intensity={0.6} />
+      <pointLight position={[8, 6, 10]} intensity={160} color="#22d3ee" />
+      <pointLight position={[-8, -4, 6]} intensity={130} color="#a855f7" />
+      <pointLight position={[0, 0, -8]} intensity={90} color="#2b6bff" />
 
       <Suspense fallback={null}>
-        <DnaHelix scrollProgress={scrollProgress} />
+        <DnaHelix scrollProgress={scrollProgress} boost={!useEffects} />
       </Suspense>
 
-      <EffectComposer multisampling={0}>
-        <Bloom
-          intensity={1.15}
-          luminanceThreshold={0.15}
-          luminanceSmoothing={0.9}
-          mipmapBlur
-        />
-        <ChromaticAberration
-          blendFunction={BlendFunction.NORMAL}
-          offset={new THREE.Vector2(0.0006, 0.0006)}
-          radialModulation={false}
-          modulationOffset={0}
-        />
-        <Vignette eskil={false} offset={0.25} darkness={0.85} />
-      </EffectComposer>
+      {useEffects && (
+        <EffectComposer multisampling={0}>
+          <Bloom
+            intensity={1.15}
+            luminanceThreshold={0.15}
+            luminanceSmoothing={0.9}
+            mipmapBlur
+          />
+          <ChromaticAberration
+            blendFunction={BlendFunction.NORMAL}
+            offset={new THREE.Vector2(0.0006, 0.0006)}
+            radialModulation={false}
+            modulationOffset={0}
+          />
+          <Vignette eskil={false} offset={0.25} darkness={0.85} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }
