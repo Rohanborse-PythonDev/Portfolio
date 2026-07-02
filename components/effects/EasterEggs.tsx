@@ -108,6 +108,16 @@ export default function EasterEggs() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // never hijack keys while the user is typing in a field
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        (el.tagName === "INPUT" ||
+          el.tagName === "TEXTAREA" ||
+          el.isContentEditable)
+      ) {
+        return;
+      }
       // backtick opens terminal
       if (e.key === "`" && !terminalOpen) {
         e.preventDefault();

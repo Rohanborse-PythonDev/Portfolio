@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Particle = {
   x: number;
@@ -18,14 +18,20 @@ type Particle = {
  */
 export default function CursorFx() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Only mount the overlay canvas on fine-pointer (desktop) devices. On touch
+  // devices we render nothing at all, so it can never sit over tappable UI.
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (!fine || reduced) return;
+    setEnabled(fine && !reduced);
+  }, []);
 
+  useEffect(() => {
+    if (!enabled) return;
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     let w = (canvas.width = window.innerWidth);
@@ -113,7 +119,9 @@ export default function CursorFx() {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onClick);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <canvas
