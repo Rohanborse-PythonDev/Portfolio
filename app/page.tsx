@@ -1,11 +1,13 @@
 import Hero from "@/components/hero/Hero";
 import TimelineSection from "@/components/timeline/TimelineSection";
+import AboutSection from "@/components/about/AboutSection";
 
 export default function Home() {
   return (
     <main className="relative w-full">
       <Hero />
       <TimelineSection />
+      <AboutSection />
 
       {/* Placeholder for remaining sections — built section-by-section next. */}
       <section
@@ -17,7 +19,7 @@ export default function Home() {
             next sequence loading
           </p>
           <p className="mt-3 text-lg text-white/70">
-            About · Skills · Projects · Experience · Resume · Contact
+            Skills · Projects · Experience · Resume · Contact
           </p>
         </div>
       </section>
