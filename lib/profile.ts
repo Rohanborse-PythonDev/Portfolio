@@ -19,6 +19,7 @@ export const profile = {
     location: "Pune, Maharashtra, India",
   },
   resumeUrl: "/Rohan_Borse_Resume.pdf",
+  photo: "/rohan-avatar.jpg",
   about:
     "Python AI/ML Developer with 2+ years designing and deploying end-to-end machine learning solutions — from real-time computer-vision systems to industrial predictive analytics. I turn large-scale, messy industrial data into automated, decision-ready intelligence: YOLO detection pipelines running at 25+ FPS, anomaly-detection on live sensor streams, and production ML with drift monitoring and retraining.",
   stats: [

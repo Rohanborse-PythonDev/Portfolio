@@ -29,23 +29,16 @@ export default function AboutSection() {
           className="relative mx-auto aspect-[3/4] w-full max-w-sm"
         >
           <div className="glass glow-border relative h-full w-full overflow-hidden rounded-2xl">
-            {/* silhouette (swap for real photo later) */}
-            <svg
-              viewBox="0 0 200 260"
-              className="absolute inset-0 h-full w-full opacity-80"
-              aria-hidden
-            >
-              <defs>
-                <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="#a855f7" stopOpacity="0.25" />
-                </linearGradient>
-              </defs>
-              <path
-                fill="url(#sil)"
-                d="M100 40a34 34 0 1 1 0 68 34 34 0 0 1 0-68zm0 78c40 0 70 22 70 60v82H30v-82c0-38 30-60 70-60z"
-              />
-            </svg>
+            {/* profile photo */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={profile.photo}
+              alt={profile.name}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* neon color grade over the photo to fuse it with the lab theme */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void via-transparent to-cyan/10 mix-blend-screen" />
+            <div className="pointer-events-none absolute inset-0 bg-void/25" />
 
             {/* scan line */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
