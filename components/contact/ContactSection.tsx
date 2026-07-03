@@ -89,12 +89,13 @@ export default function ContactSection() {
           {/* console form */}
           <form
             onSubmit={handleSubmit}
+            data-lenis-prevent
             className="glass glow-border relative overflow-hidden rounded-2xl p-6"
           >
-            <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-cyan/60">
+            <div className="relative z-10 mb-4 font-mono text-[10px] uppercase tracking-[0.3em] text-cyan/60">
               transmission console
             </div>
-            <div className="space-y-4">
+            <div className="relative z-10 space-y-4">
               <input
                 required
                 value={form.name}
@@ -122,7 +123,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={pulsing}
-              className="glow-border relative mt-5 w-full overflow-hidden rounded-full border border-cyan/40 bg-white/[0.02] py-3 text-sm font-medium uppercase tracking-widest text-cyan-glow shadow-neon transition hover:bg-white/[0.06]"
+              className="glow-border relative z-10 mt-5 w-full overflow-hidden rounded-full border border-cyan/40 bg-white/[0.02] py-3 text-sm font-medium uppercase tracking-widest text-cyan-glow shadow-neon transition hover:bg-white/[0.06]"
             >
               {pulsing ? "Transmitting…" : "⚡ Send Transmission"}
               {/* energy pulse */}

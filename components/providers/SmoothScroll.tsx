@@ -49,9 +49,34 @@ export default function SmoothScroll({
     };
     document.addEventListener("click", onClick);
 
+    const onFocusIn = (e: FocusEvent) => {
+      const el = e.target;
+      if (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement
+      ) {
+        lenis.stop();
+      }
+    };
+    const onFocusOut = (e: FocusEvent) => {
+      const el = e.target;
+      if (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        el instanceof HTMLSelectElement
+      ) {
+        lenis.start();
+      }
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
       lenis.destroy();
     };
   }, []);

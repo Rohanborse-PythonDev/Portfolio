@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Skill } from "@/lib/skills";
 
@@ -70,9 +71,14 @@ export default function SkillCell({
           >
             {skill.level}%
           </span>
-          <span
-            className="absolute h-2.5 w-2.5 rounded-full opacity-100 transition-opacity duration-300 group-hover:opacity-0"
-            style={{ background: color, boxShadow: `0 0 12px ${color}` }}
+          <Image
+            src={`/skills/${skill.icon}.svg`}
+            alt=""
+            width={36}
+            height={36}
+            aria-hidden
+            className="absolute h-9 w-9 object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-0"
+            style={{ filter: `drop-shadow(0 0 6px ${color}55)` }}
           />
         </div>
       </div>
